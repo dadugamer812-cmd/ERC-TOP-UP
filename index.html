@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6ff">
+<title>ERC TOP UP — Game Top Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#" onclick="showPage('home');return false"><span class="logo-mark">E</span><span>ERC<small>TOP UP</small></span></a>
+  <div class="head-actions"><button class="wallet-pill" onclick="showPage('wallet')">▣ <b id="walletBalance">0৳</b></button><button class="avatar" onclick="showPage('account')">E</button></div>
+</header>
+
+<main>
+<section id="page-home" class="page active">
+  <div class="notice"><b>NOTICE</b><span>অর্ডার করার আগে UID এবং পেমেন্টের তথ্য ভালোভাবে যাচাই করুন।</span><button onclick="this.parentElement.remove()">×</button></div>
+  <section class="banner"><div class="banner-copy"><span class="eyebrow">TOP UP YOUR GAME CURRENCIES</span><h1>WELCOME TO<br><strong>ERC TOP UP</strong></h1><p>দ্রুত, সহজ ও নির্ভরযোগ্য গেম টপ-আপ</p></div><div class="banner-art"><div class="gem">💎</div><div class="orb">ERC</div></div></section>
+  <div class="social-row"><a href="#" onclick="alert('Support link পরে যোগ করুন');return false">✈ SUPPORT <small>Telegram</small></a><a href="#" onclick="alert('Group link পরে যোগ করুন');return false">👥 GROUP <small>Join Group</small></a></div>
+  <h2 class="section-title">REGULAR GAME <em>TOPUP</em></h2>
+  <div class="category-grid">
+    <button class="category" onclick="openProduct('FF Likes')"><div class="cat-art art-red">👍<b>FF LIKES</b></div><span>FF LIKES</span></button>
+    <button class="category" onclick="openProduct('UID TOPUP (BD)')"><div class="cat-art art-blue">💎<b>UID TOPUP</b></div><span>UID TOPUP (BD)</span></button>
+    <button class="category" onclick="openProduct('WEEKLY/MONTHLY')"><div class="cat-art art-gold">🎟️<b>WEEKLY</b></div><span>WEEKLY/MONTHLY</span></button>
+    <button class="category" onclick="openProduct('WEEKLY LITE')"><div class="cat-art art-violet">⚡<b>WEEKLY LITE</b></div><span>WEEKLY LITE</span></button>
+    <button class="category" onclick="openProduct('LEVEL UP PASS')"><div class="cat-art art-cyan">🎫<b>LEVEL UP</b></div><span>LEVEL UP PASS</span></button>
+    <button class="category" onclick="openProduct('INDONESIA SERVER')"><div class="cat-art art-pink">🌟<b>INDONESIA</b></div><span>INDONESIA SERVER</span></button>
+  </div>
+  <h2 class="section-title">SUBSCRIPTION</h2>
+  <div class="category-grid three">
+    <button class="category" onclick="openProduct('Netflix')"><div class="cat-art art-red">N<b>NETFLIX</b></div><span>NETFLIX</span></button>
+    <button class="category" onclick="openProduct('Canva Pro')"><div class="cat-art art-blue">◉<b>CANVA PRO</b></div><span>CANVA PRO</span></button>
+    <button class="category" onclick="openProduct('ChatGPT Plus')"><div class="cat-art art-dark">✳<b>CHATGPT PLUS</b></div><span>CHATGPT PLUS</span></button>
+  </div>
+</section>
+
+<section id="page-product" class="page">
+  <button class="back" onclick="showPage('home')">‹ Back to Home</button>
+  <div class="product-head"><div class="product-icon">💎</div><div><h1 id="productTitle">UID TOPUP (BD)</h1><p>সঠিক প্যাকেজ নির্বাচন করে অর্ডার সম্পন্ন করুন।</p></div></div>
+  <div class="step-card"><h2><i>1</i> Select Recharge</h2><div class="recharge-grid" id="rechargeGrid"></div><p class="help-link">↗ কীভাবে অর্ডার করবেন?</p></div>
+  <div class="step-card"><h2><i>2</i> Account Info</h2><label for="playerUid">এখানে গেমের আইডি কোড দিন</label><input id="playerUid" inputmode="numeric" placeholder="এখানে গেমের আইডি কোড দিন"><button class="purple-btn" onclick="checkUid()">আপনার গেম আইডির নাম চেক করুন</button><p id="uidMessage" class="inline-message"></p></div>
+  <div class="step-card"><h2><i>3</i> Select one option</h2><div class="payment-choice"><button class="pay-option selected" onclick="selectPayment(this)">বিকাশ <b>Send Money</b></button><button class="pay-option" onclick="selectPayment(this)">নগদ <b>আপাতত বন্ধ</b></button><button class="pay-option" onclick="selectPayment(this)">রকেট <b>আপাতত বন্ধ</b></button></div>
+    <div class="payment-details"><div class="bkash-mark">bKash</div><div><b>বিকাশ Send Money</b><p>নম্বর: <strong>01962065812</strong></p><small>উপরের নম্বরে নির্বাচিত প্যাকেজের টাকা Send Money করুন।</small></div><button class="copy-btn" onclick="copyNumber()">Copy</button></div>
+  </div>
+  <div class="step-card"><h2><i>4</i> Payment & Submit Order</h2><label for="trxId">বিকাশ Transaction ID (TrxID)</label><input id="trxId" placeholder="আপনার TrxID লিখুন" autocapitalize="characters">
+    <div class="order-summary"><span>Selected package</span><b id="summaryPackage">কোনো প্যাকেজ নির্বাচন হয়নি</b><span>Amount</span><b id="summaryPrice">৳ 0</b></div>
+    <button class="submit-btn" onclick="submitOrder()">অর্ডার সাবমিট করুন →</button><p class="secure-note">🔒 অর্ডার সাবমিটের আগে UID, TrxID ও প্যাকেজ যাচাই করুন। PIN/OTP কখনো দেবেন না।</p>
+  </div>
+</section>
+
+<section id="page-wallet" class="page">
+  <div class="wallet-hero"><span class="eyebrow">INSTANT & SECURE</span><h1>Add Money to<br>ERC TOP UP</h1><p>Fast, protected wallet recharge for uninterrupted top-ups.</p></div>
+  <div class="white-card"><h2>▣ Enter Amount</h2><p>Type the amount you want to add.</p><label>AMOUNT</label><input id="walletAmount" type="number" min="1" placeholder="৳ Enter amount"><label>বিকাশ TrxID</label><input id="walletTrx" placeholder="Transaction ID"><div class="payment-details"><div class="bkash-mark">bKash</div><div><b>Send Money</b><p>01962065812</p></div><button class="copy-btn" onclick="copyNumber()">Copy</button></div><button class="submit-btn" onclick="submitWallet()">Add Money Securely →</button><div class="warning"><b>⚠ Attention</b><p>বিকাশে টাকা পাঠানোর আগে নম্বরটি ভালোভাবে যাচাই করে নিন।</p></div><div class="features"><span>⚡ Instant</span><span>🔒 Secure</span><span>♧ Support</span></div></div>
+</section>
+
+<section id="page-orders" class="page"><div class="simple-card"><h1>My Orders</h1><p>আপনার অর্ডারের তালিকা</p><div id="myOrders">এখনো কোনো অর্ডার নেই।</div></div></section>
+<section id="page-codes" class="page"><div class="simple-card"><h1>My Codes</h1><p>আপনার কুপন/কোড এখানে দেখা যাবে।</p></div></section>
+<section id="page-account" class="page"><div class="account-card"><div class="avatar big">E</div><h1>ERC Customer</h1><span class="verified">● Demo Account</span><div class="balance-card"><small>Wallet Balance</small><h2 id="accountBalance">Tk 0</h2><button onclick="showPage('wallet')">Add Money</button></div><div class="rank-card"><small>CURRENT RANK</small><h1>Bronze</h1><p>Start your journey from Bronze.</p><div class="progress"><span></span></div></div><div class="stats"><div>ORDERS <b id="orderCount">0</b></div><div>TOTAL SPEND <b>0 Tk</b></div></div></div></section>
+</main>
+
+<nav class="bottom-nav">
+<button onclick="showPage('home')" data-page="home" class="active"><span>⌂</span>Home</button>
+<button onclick="showPage('orders')" data-page="orders"><span>▣</span>My Orders</button>
+<button class="plus" onclick="showPage('wallet')">＋</button>
+<button onclick="showPage('codes')" data-page="codes"><span>▤</span>My Codes</button>
+<button onclick="showPage('account')" data-page="account"><span>♙</span>My Account</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
